@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知·性未来 - 学生版</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 引入自定义 CSS -->
+  <link rel="stylesheet" href="css/学生版.css">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF6B8B',
+            secondary: '#FFB6C1',
+            accent: '#FFD700',
+            neutral: '#F8F9FA',
+            dark: '#343A40'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+</head>
+<body class="bg-neutral font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-2">
+        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center">
+          <img src="img/知性logo(1).jpg" alt="Logo" class="h-10 w-10 object-cover"/>
+        </div>
+        <span class="text-2xl font-bold text-white">知·性未来</span>
+      </a>
+      
+      <!-- 桌面导航 -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="text-white hover:text-accent transition-colors font-medium">首页</a>
+        <a href="#about" class="text-white hover:text-accent transition-colors font-medium">认识身体</a>
+        <a href="#growth" class="text-white hover:text-accent transition-colors font-medium">成长变化</a>
+        <a href="#emotion" class="text-white hover:text-accent transition-colors font-medium">情感健康</a>
+        <a href="#qa" class="text-white hover:text-accent transition-colors font-medium">常见问题</a>
+        <a href="#resources" class="text-white hover:text-accent transition-colors font-medium">学习资源</a>
+        <a href="教师版.html" class="px-4 py-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors">教师版</a>
+        <a href="家长版.html" class="px-4 py-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors">家长版</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="menuBtn" class="md:hidden text-white text-2xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#home" class="text-dark hover:text-primary py-2 border-b border-gray-100">首页</a>
+        <a href="#about" class="text-dark hover:text-primary py-2 border-b border-gray-100">认识身体</a>
+        <a href="#growth" class="text-dark hover:text-primary py-2 border-b border-gray-100">成长变化</a>
+        <a href="#emotion" class="text-dark hover:text-primary py-2 border-b border-gray-100">情感健康</a>
+        <a href="#qa" class="text-dark hover:text-primary py-2 border-b border-gray-100">常见问题</a>
+        <a href="#resources" class="text-dark hover:text-primary py-2">学习资源</a>
+        <a href="教师版.html" class="text-primary py-2 border-b border-gray-100">教师版</a>
+        <a href="家长版.html" class="text-primary py-2">家长版</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区 -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="img/初中.jpg" alt="自然风景" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-secondary/60"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-20 relative z-10 text-center">
+      <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 leading-tight animate-fadeIn">
+        探索<span class="bg-gradient-to-r from-yellow-300 to-white text-gradient">性与成长</span>的奥秘
+      </h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 max-w-3xl mx-auto mb-10 animate-fadeIn" style="animation-delay: 0.2s">
+        以科学的视角了解自己，以健康的心态面对成长，这里是专为青少年打造的性教育知识平台
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fadeIn" style="animation-delay: 0.4s">
+        <a href="#about" class="px-8 py-3 bg-white text-primary rounded-full font-semibold hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl">
+          开始探索
+        </a>
+        <a href="#resources" class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-full font-semibold hover:bg-white/10 transition-all">
+          学习资源
+        </a>
+      </div>
+      
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#about" class="text-white text-3xl opacity-80 hover:opacity-100 transition-opacity">
+          <i class="fa fa-angle-down"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 认识身体 -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">认识我们的身体</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">了解身体的结构与功能，是性教育的第一步，让我们用科学的视角来认识自己</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1">
+          <h3 class="text-2xl font-semibold text-primary mb-4">男性生殖系统</h3>
+          <p class="text-gray-700 mb-4">男性生殖系统包括内、外生殖器官两部分。外生殖器包括阴茎和阴囊，内生殖器包括睾丸、附睾、输精管、精囊腺、前列腺等。</p>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>睾丸是产生精子和雄性激素的器官</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>阴茎是排尿和射精的器官</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>青春期时，男性生殖器官会迅速发育成熟</span>
+            </li>
+          </ul>
+          <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+        
+        <div class="order-1 md:order-2">
+          <div class="bg-neutral rounded-xl overflow-hidden shadow-lg card-hover">
+            <video src="img/人体建模.mp4" autoplay muted loop playsinline preload="auto" controls alt="男性生殖系统示意图" class="w-full h-64 object-cover">
+            <div class="p-6">
+              <h4 class="font-semibold text-lg mb-2">科学认识男性身体</h4>
+              <p class="text-gray-600">通过 3D 模型，直观了解男性生殖系统的结构与功能</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="md:order-3">
+          <div class="bg-neutral rounded-xl overflow-hidden shadow-lg card-hover">
+            <img src="img/女性3d.jpg" alt="女性生殖系统示意图" class="w-full h-64 object-cover">
+            <div class="p-6">
+              <h4 class="font-semibold text-lg mb-2">科学认识女性身体</h4>
+              <p class="text-gray-600">通过 3D 模型，直观了解女性生殖系统的结构与功能</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="md:order-4">
+          <h3 class="text-2xl font-semibold text-primary mb-4">女性生殖系统</h3>
+          <p class="text-gray-700 mb-4">女性生殖系统同样包括内、外生殖器官两部分。外生殖器包括阴阜、大阴唇、小阴唇、阴蒂等，内生殖器包括卵巢、输卵管、子宫、阴道等。</p>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>卵巢是产生卵子和雌性激素的器官</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>子宫是孕育胎儿的场所</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+              <span>月经是女性生殖系统成熟的标志之一</span>
+            </li>
+          </ul>
+          <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成长变化 -->
+  <section id="growth" class="py-20 bg-gradient-to-b from-neutral to-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">青春期的成长变化</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">青春期是每个人成长过程中必经的阶段，了解这些变化，从容面对成长</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 变化卡片 1 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/性别差异.jpg" alt="生理变化" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-balance-scale text-primary text-xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">生理变化</h3>
+            <p class="text-gray-600 mb-4">青春期时，身体会发生许多明显的变化，如身高突增、第二性征出现等。这些都是正常的生理现象，标志着我们正在走向成熟。</p>
+            <ul class="space-y-2 mb-4">
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>身高和体重迅速增长</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>第二性征的出现</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>声音变化</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              详细了解 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 变化卡片 2 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/心理变化.jpg" alt="心理变化" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-heart text-primary text-xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">心理变化</h3>
+            <p class="text-gray-600 mb-4">除了身体上的变化，青春期也会带来心理上的波动。情绪更加敏感，对自我和他人的认知也在不断变化。</p>
+            <ul class="space-y-2 mb-4">
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>情绪波动较大</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>自我意识增强</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>对异性产生好奇</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              详细了解 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 变化卡片 3 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/健康方式.jpg" alt="健康生活方式" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-leaf text-primary text-xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">健康生活方式</h3>
+            <p class="text-gray-600 mb-4">青春期是身体发育的关键时期，养成良好的生活习惯对健康成长至关重要。</p>
+            <ul class="space-y-2 mb-4">
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>均衡饮食，保证营养</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>充足睡眠，规律作息</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fa fa-circle text-xs text-primary mr-2"></i>
+                <span>适度运动，保持活力</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              详细了解 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 情感健康 -->
+  <section id="emotion" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">情感健康与人际关系</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">了解情感健康知识，学会建立健康的人际关系，是成长过程中的重要一课</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+			<img src="img/大学.jpg" alt="友情与爱情" class="w-full h-80 object-cover">
+          <div class="bg-neutral rounded-2xl p-8 shadow-lg">
+			  
+            <h3 class="text-2xl font-semibold mb-6">友情与爱情</h3>
+            
+            <div class="space-y-6">
+              <div class="flex">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-users text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-2">健康的友谊</h4>
+                  <p class="text-gray-600">友谊是人生中重要的财富，健康的友谊建立在相互尊重、信任和支持的基础上。学会与朋友有效沟通，理解和包容彼此的差异。</p>
+                </div>
+              </div>
+              
+              <div class="flex">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-heart text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-2">青春期的爱情</h4>
+                  <p class="text-gray-600">青春期对异性产生好感是正常的心理现象，但需要正确处理。爱情需要成熟的心智和责任感，在这个阶段，更重要的是专注于自我成长。</p>
+                </div>
+              </div>
+              
+              <div class="flex">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-shield text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-2">自我保护</h4>
+                  <p class="text-gray-600">在与他人交往中，学会保护自己的身体和心理安全。明确自己的底线和边界，不轻易妥协自己的原则。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="relative">
+            <div class="absolute -top-6 -left-6 w-24 h-24 bg-accent/20 rounded-full z-0"></div>
+            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/20 rounded-full z-0"></div>
+            
+            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+              <img src="img/人际关系.jpg" alt="情感健康与人际关系" class="w-full h-80 object-cover">
+              <div class="p-8">
+                <h3 class="text-2xl font-semibold mb-4">建立健康的人际关系</h3>
+                <p class="text-gray-600 mb-6">人际关系是我们生活中不可或缺的一部分，健康的人际关系能让我们感到幸福和满足。</p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div class="bg-neutral p-4 rounded-lg">
+                    <h4 class="font-medium mb-2">沟通技巧</h4>
+                    <p class="text-sm text-gray-600">学会倾听和表达，尊重他人的观点和感受</p>
+                  </div>
+                  <div class="bg-neutral p-4 rounded-lg">
+                    <h4 class="font-medium mb-2">尊重与包容</h4>
+                    <p class="text-sm text-gray-600">尊重他人的差异，包容不同的观点和选择</p>
+                  </div>
+                  <div class="bg-neutral p-4 rounded-lg">
+                    <h4 class="font-medium mb-2">冲突解决</h4>
+                    <p class="text-sm text-gray-600">以平和的心态面对冲突，寻找双方都能接受的解决方案</p>
+                  </div>
+                  <div class="bg-neutral p-4 rounded-lg">
+                    <h4 class="font-medium mb-2">自我认知</h4>
+                    <p class="text-sm text-gray-600">了解自己的情绪和需求，建立健康的自我形象</p>
+                  </div>
+                </div>
+                
+                <a href="#" class="inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                  学习更多技巧
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="qa" class="py-20 bg-neutral">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">常见问题解答</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">我们收集了青少年在成长过程中最常遇到的一些问题，希望能为你提供帮助</p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-4">
+          <!-- 问题 1 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left font-medium focus:outline-none">
+              <span>什么是月经？月经期间应该注意什么？</span>
+              <i class="fa fa-plus text-primary transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-gray-600">月经是女性生殖系统成熟的标志之一，是子宫内膜周期性脱落并出血的生理现象。月经周期一般为 28 天左右，但因人而异，提前或推迟一周都属于正常范围。</p>
+              <p class="text-gray-600 mt-3">月经期间应注意：</p>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-600">
+                <li>保持外阴清洁，勤换卫生巾</li>
+                <li>避免剧烈运动和重体力劳动</li>
+                <li>注意保暖，避免受凉</li>
+                <li>饮食均衡，避免食用生冷、辛辣食物</li>
+                <li>保持心情舒畅，避免情绪波动</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 问题 2 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left font-medium focus:outline-none">
+              <span>青春期长痘痘怎么办？</span>
+              <i class="fa fa-plus text-primary transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-gray-600">青春期由于激素水平变化，皮脂腺分泌旺盛，容易导致毛孔堵塞，形成痘痘。以下是一些建议：</p>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-600">
+                <li>保持皮肤清洁，使用温和的洁面产品</li>
+                <li>避免用手挤压痘痘，以免引起感染和疤痕</li>
+                <li>饮食清淡，少吃油腻、辛辣和甜食</li>
+                <li>保持充足睡眠，避免熬夜</li>
+                <li>如果痘痘严重，建议咨询皮肤科医生</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 问题 3 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left font-medium focus:outline-none">
+              <span>如何正确看待自慰？</span>
+              <i class="fa fa-plus text-primary transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-gray-600">自慰是一种正常的生理现象，是人类探索和了解自己身体的一种方式。对于青春期的青少年来说，由于性激素的分泌，产生性冲动是正常的。</p>
+              <p class="text-gray-600 mt-3">需要注意的是：</p>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-600">
+                <li>自慰是个人隐私行为，应在私密、安全的环境中进行</li>
+                <li>要注意卫生，避免感染</li>
+                <li>不要过度自慰，以免影响身体健康和日常生活</li>
+                <li>不要因此产生负罪感或心理压力，这是正常的生理需求</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 问题 4 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left font-medium focus:outline-none">
+              <span>如何与父母沟通关于性的话题？</span>
+              <i class="fa fa-plus text-primary transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-gray-600">与父母沟通关于性的话题可能会让人感到尴尬或不舒服，但这是建立健康家庭关系的重要一步。以下是一些建议：</p>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-600">
+                <li>选择合适的时机和环境，确保双方都有足够的时间和心情</li>
+                <li>以开放和尊重的态度开始对话，表达你对知识的渴望</li>
+                <li>如果感到害羞，可以借助书籍、文章或视频作为话题的引子</li>
+                <li>倾听父母的观点和经验，理解他们可能也会感到不自在</li>
+                <li>如果一次沟通不够，可以分多次进行</li>
+              </ul>
+              <p class="text-gray-600 mt-3">记住，父母是爱你的，他们也希望你能够健康成长。</p>
+            </div>
+          </div>
+          
+          <!-- 问题 5 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left font-medium focus:outline-none">
+              <span>如何预防性骚扰和性侵犯？</span>
+              <i class="fa fa-plus text-primary transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-gray-600">预防性骚扰和性侵犯需要提高自我保护意识，以下是一些建议：</p>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-600">
+                <li>了解什么是性骚扰和性侵犯，明确自己的权利和边界</li>
+                <li>避免单独与陌生人或可疑人员接触</li>
+                <li>不轻易接受陌生人的礼物或邀请</li>
+                <li>在社交场合中，保持警惕，注意自己的饮品和食品安全</li>
+                <li>学会说"不"，坚决拒绝任何让你感到不舒服的行为</li>
+                <li>如果遭遇性骚扰或性侵犯，不要自责，及时寻求帮助</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学习资源 -->
+  <section id="resources" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">学习资源推荐</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">这里为你推荐一些优质的性教育学习资源，帮助你更全面地了解性健康知识</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 资源卡片 1 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/恋爱关系.jpg" alt="书籍推荐" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                <i class="fa fa-book text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">推荐书籍</h3>
+            </div>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《善解童贞》</a> - 胡萍：系统讲解儿童和青少年性发展和性教育的系列书籍</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《青春期悄悄话》</a> - 王意中：帮助青少年了解身体变化和心理成长的书籍</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《我们的身体》</a> - 法国巴亚青年出版社：以绘本形式介绍人体知识的科普读物</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              查看更多书单 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 资源卡片 2 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/one.jpg" alt="视频资源" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                <i class="fa fa-film text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">优质视频</h3>
+            </div>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《生命的奇迹》</a> - 科普类视频，介绍生命的起源和孕育过程</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《青春期那些事儿》</a> - 系列动画短片，生动讲解青春期的生理和心理变化</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">《性教育公开课》</a> - 专家讲座视频，系统讲解性教育知识</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              观看更多视频 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 资源卡片 3 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+          <div class="h-48 overflow-hidden">
+            <img src="img/视频.png" alt="网站推荐" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                <i class="fa fa-globe text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">专业网站</h3>
+            </div>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">中国性学会官网</a> - 提供权威的性科学知识和专业咨询</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">青苹果健康</a> - 专注于青少年性与生殖健康的公益平台</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                <span><a href="#" class="hover:underline">联合国人口基金</a> - 提供全球性健康和生殖健康信息</span>
+              </li>
+            </ul>
+            <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+              访问更多网站 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 性教育专家咨询 -->
+  <section class="py-20 bg-gradient-to-r from-primary/10 to-secondary/10">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">AI 性教育专家</h2>
+          <p class="text-gray-600">有任何关于性健康的问题？我们的 AI 专家随时为你提供专业、私密的咨询服务</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <!-- 聊天消息区域 -->
+          <div id="chatMessages" class="chat-messages mb-6 p-4 bg-gray-50 rounded-xl">
+            <div class="message message-ai">
+              <div class="flex items-start">
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-3 flex-shrink-0">
+                  <i class="fa fa-user-md text-white"></i>
+                </div>
+                <div>
+                  <p class="font-semibold mb-1">AI 性教育专家</p>
+                  <p>你好！我是你的 AI 性教育专家，有任何关于青春期、身体健康、情感关系等方面的问题，都可以问我哦！我会为你提供最专业、最私密的解答。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 输入区域 -->
+          <div class="flex gap-4">
+            <input 
+              type="text" 
+              id="chatInput" 
+              class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all"
+              placeholder="请输入你的问题..."
+              onkeypress="if(event.keyCode === 13) sendMessage()"
+            />
+            <button 
+              onclick="sendMessage()" 
+              class="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-md"
+            >
+              <i class="fa fa-paper-plane mr-2"></i>发送
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+              <i class="fa fa-heart text-primary"></i>
+            </div>
+            <span class="text-xl font-bold">知·性未来</span>
+          </div>
+          <p class="text-gray-400 mb-6">以科学的视角，为青少年提供全面、健康的性教育知识，陪伴你度过美好的青春期。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-qq"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">首页</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors">认识身体</a></li>
+            <li><a href="#growth" class="text-gray-400 hover:text-primary transition-colors">成长变化</a></li>
+            <li><a href="#emotion" class="text-gray-400 hover:text-primary transition-colors">情感健康</a></li>
+            <li><a href="#qa" class="text-gray-400 hover:text-primary transition-colors">常见问题</a></li>
+            <li><a href="#resources" class="text-gray-400 hover:text-primary transition-colors">学习资源</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">相关资源</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">中国性学会</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">联合国人口基金</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">青苹果健康</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">中国计划生育协会</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">全国中学生心理健康教育中心</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">联系我们</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-envelope text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">contact@knowmore.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">400-123-4567</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">北京市海淀区中关村南大街 5 号</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 pt-8 text-center">
+        <p class="text-gray-400">© 2025 知·性未来。保留所有权利.</p>
+        <p class="text-gray-400 text-sm mt-2">备案号：京 ICP 备 2025000001 号 | 京公网安备 11010802030001 号</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- AI 聊天悬浮按钮 -->
+  <button id="aiChatBtn" onclick="toggleChatWindow()" class="fixed bottom-24 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-purple-600 text-white shadow-2xl flex items-center justify-center z-50 hover:scale-110 transition-all">
+    <i class="fa fa-comments text-2xl"></i>
+  </button>
+
+  <!-- AI 聊天窗口 -->
+  <div id="chatWindow" class="fixed bottom-32 right-8 w-[90vw] md:w-[400px] bg-white rounded-2xl shadow-2xl z-50 hidden">
+    <div class="bg-gradient-to-r from-primary to-purple-600 text-white p-4 rounded-t-2xl flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+          <i class="fa fa-user-md text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold">AI 性教育专家</h3>
+          <p class="text-xs opacity-80">在线 · 实时解答</p>
+        </div>
+      </div>
+      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-2 transition-colors">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    <div id="chatWindowMessages" class="chat-messages p-4 h-80 overflow-y-auto bg-gray-50">
+      <div class="message message-ai">
+        <div class="flex items-start">
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-3 flex-shrink-0">
+            <i class="fa fa-user-md text-white"></i>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">AI 性教育专家</p>
+            <p>你好！我是你的 AI 性教育专家，有任何关于青春期、身体健康、情感关系等方面的问题，都可以问我哦！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-4 bg-white border-t">
+      <div class="flex gap-2">
+        <input 
+          type="text" 
+          id="chatWindowInput" 
+          class="flex-1 px-3 py-2 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all text-sm"
+          placeholder="请输入你的问题..."
+          onkeypress="if(event.keyCode === 13) sendWindowMessage()"
+        />
+        <button 
+          onclick="sendWindowMessage()" 
+          class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+        >
+          <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入自定义 JS -->
+  <script src="js/学生版.js"></script>
+  <script src="js/ai-chat.js"></script>
+  <script>
+    // 切换聊天窗口显示
+    function toggleChatWindow() {
+      const chatWindow = document.getElementById('chatWindow');
+      chatWindow.classList.toggle('hidden');
+      if (!chatWindow.classList.contains('hidden')) {
+        setTimeout(() => {
+          document.getElementById('chatWindowMessages').scrollTop = document.getElementById('chatWindowMessages').scrollHeight;
+        }, 100);
+      }
+    }
+
+    // 发送消息到聊天窗口
+    async function sendWindowMessage() {
+      const input = document.getElementById('chatWindowInput');
+      const messagesContainer = document.getElementById('chatWindowMessages');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // 添加用户消息
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message message-user mb-4';
+      userMsg.innerHTML = `
+        <div class="flex items-start justify-end">
+          <div class="message-content">
+            <p class="text-sm">${escapeHtml(message)}</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center ml-3 flex-shrink-0">
+            <i class="fa fa-user text-white text-sm"></i>
+          </div>
+        </div>
+      `;
+      messagesContainer.appendChild(userMsg);
+      input.value = '';
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+      // 创建 AI 消息容器（带打字动画）
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'message message-ai mb-4';
+      aiMsg.innerHTML = `
+        <div class="flex items-start">
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-3 flex-shrink-0">
+            <i class="fa fa-user-md text-white text-sm"></i>
+          </div>
+          <div class="message-content">
+            <div class="typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      `;
+      messagesContainer.appendChild(aiMsg);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+      // 调用 API
+      try {
+        const response = await fetch('https://api-inference.modelscope.cn/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ms-e2dcd9b4-86eb-4c7e-978c-800c329be4a8'
+          },
+          body: JSON.stringify({
+            model: 'ZhipuAI/GLM-5',
+            messages: [
+              { role: 'system', content: '你是一位专业的性教育专家，专门为青少年提供科学、健康、私密的性教育咨询服务。' },
+              { role: 'user', content: message }
+            ],
+            stream: true
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        // 先收集完整的 AI 回复
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let fullAnswer = '';
+        
+        // 读取完整响应
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          
+          const chunk = decoder.decode(value, { stream: true });
+          const lines = chunk.split('\n');
+          
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const data = line.slice(6);
+              if (data === '[DONE]') continue;
+              
+              try {
+                const parsed = JSON.parse(data);
+                if (parsed.choices && parsed.choices[0]) {
+                  const delta = parsed.choices[0].delta;
+                  if (delta && delta.content !== null && delta.content !== undefined) {
+                    fullAnswer += delta.content;
+                  }
+                }
+              } catch (e) {
+                // 跳过无法解析的行
+              }
+            }
+          }
+        }
+        
+        // 完整回复已收集完毕，现在逐字逐句显示
+        const contentDiv = aiMsg.querySelector('.message-content');
+        let displayContent = '';
+        
+        // 逐字显示
+        function typeNextChar() {
+          if (displayContent.length < fullAnswer.length) {
+            displayContent += fullAnswer[displayContent.length];
+            contentDiv.innerHTML = displayContent
+              .replace(/\n/g, '<br>')
+              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            setTimeout(typeNextChar, 50); // 每个字 50ms
+          }
+        }
+        
+        // 开始逐字显示
+        typeNextChar();
+        
+      } catch (error) {
+        const errorMsg = document.createElement('div');
+        errorMsg.className = 'message message-ai mb-4';
+        errorMsg.innerHTML = `
+          <div class="flex items-start">
+            <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0">
+              <i class="fa fa-exclamation-triangle text-white text-sm"></i>
+            </div>
+            <div>
+              <p class="font-semibold mb-1 text-sm text-red-600">系统提示</p>
+              <p class="text-sm text-red-600">抱歉，连接出现问题，请稍后再试。</p>
+            </div>
+          </div>
+        `;
+        messagesContainer.appendChild(errorMsg);
+      }
+      
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    // HTML 转义
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
